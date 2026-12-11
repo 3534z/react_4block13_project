@@ -4,11 +4,11 @@ import { createContext } from "react"
         username: 'Guest',
         isAuth: false,
         image: null as string | null,
-        setIsAuth: function(value: boolean):void {
+        setIsAuth: function(_value: boolean):void {
         },
-        setUsername: function(value: string) {
+        setUsername: function(_value: string) {
         },
-        setImage: function(value: null | string) {
+        setImage: function(_value: null | string) {
 
         }
       })
