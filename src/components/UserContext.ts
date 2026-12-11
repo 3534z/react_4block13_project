@@ -3,12 +3,12 @@ import { createContext } from "react"
  export const UserContext = createContext({
         username: 'Guest',
         isAuth: false,
-        image: null,
+        image: null as string | null,
         setIsAuth: function(value: boolean):void {
         },
         setUsername: function(value: string) {
         },
-        setImage: function(value: null) {
+        setImage: function(value: null | string) {
 
         }
       })

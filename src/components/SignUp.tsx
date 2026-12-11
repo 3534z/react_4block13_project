@@ -1,7 +1,8 @@
 import { useContext, useState } from 'react'
 import {useForm} from 'react-hook-form'
-import { useNavigate } from 'react-router'
+import { NavLink, useNavigate } from 'react-router'
 import { UserContext } from './UserContext'
+import '../styles/Forms.css'
 
 interface Data {
     username: string
@@ -13,7 +14,7 @@ interface Data {
 
 function SignUp() {
     const {register, handleSubmit,
-        formState: {errors}, watch, setError
+        formState: {errors}, setError, watch
     } = useForm<Data>()
     const [serverError, setServerError] = useState('')
 
@@ -63,72 +64,99 @@ function SignUp() {
                 localStorage.setItem('token', data.user.token)
                 login.setIsAuth(true)
                 login.setUsername(data.user.username)
+                login.setImage(data.user.image)
                 navigate('/')
             }
         })
     }
 
     return (
-        <form onSubmit={handleSubmit(submitForm)}>
-            <div>
-                <label>Username:</label>
+        <div className='form-container'>
+
+            <div className='form-header'>
+                <h1>Sign Up</h1>
+                <NavLink to='/sign-in'>Have an account?</NavLink>
+            </div>
+
+            <form onSubmit={handleSubmit(submitForm)} className='form-content'>
+
+            <div className='form-field'>
                 <input type="text" 
-                placeholder='Enter your username'
+                placeholder='Username'
                 {...register('username', {
-                    required: true,
-                    minLength: 3,
-                    maxLength: 20
-                })}/>
+                    required: 'Введите имя пользователя',
+                    minLength: {
+                        value: 3,
+                        message: 'Имя пользователя должно содержать минимум 3 символа'
+                    },
+                    maxLength: {
+                        value: 20,
+                        message: 'Имя пользователя должно содержать максимум 20 символов'
+                    }
+                })} className='form-input'/>
+                {errors.username && <p className='form-error'>{errors.username.message}</p>}
             </div>
-            <div>
-                <label>Email:</label>
+
+            <div className='form-field'>
                 <input type="email" 
-                placeholder='Enter your email'
+                placeholder='Email address'
                 {...register('email', {
-                    required: true,
-                    pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ 
-                })}/>
+                    required: 'Введите email',
+                    pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: 'Введите корректный email'
+                    } 
+                })} className='form-input'/>
+                {errors.email && <p className='form-error'>{errors.email.message}</p>}
             </div>
-            <div>
-                <label>Password</label>
+
+            <div className='form-field'>
                 <input type="password" 
-                placeholder='Enter your password'
+                placeholder='Password'
                 {...register('password', {
-                    required: 'Введите пароль',
+                    required: true,
                     minLength:{
                         value: 6,
                         message: 'Пароль должен содержать минимум 6 символов'
                     },
-                    maxLength: 40
-                })}/>
-                {errors.password && <p>{errors.password.message}</p>}
+                    maxLength: {
+                        value: 40,
+                        message: 'Пароль должен содержать максимум 40 символов'
+                    }
+                })} className='form-input'/>
+                {errors.password && <p className="form-error">{errors.password.message}</p>}
             </div>
-            <div>
-                <label>Repeat password:</label>
+
+            <div className='form-field'>
                 <input type="password"
-                placeholder='Enter your password'
+                placeholder='Repeat Password'
                 {...register('repeatPassword', {
-                    required: true,
-                    minLength: 6,
-                    maxLength: 40,
-                    validate: (value) => value === watch('password') || 'Пароли не совпадают'
-                })}/>
-                {errors.repeatPassword && <p>{errors.repeatPassword.message}</p>}
+                    required: 'Повторите пароль',
+                    validate: (value) => {
+                        if (value === watch('password')) {
+                            return true
+                        } else {
+                            return 'Пароли не совпадают'
+                        }
+                    }
+                })} className='form-input'/>
+                {errors.repeatPassword && <p className="form-error">{errors.repeatPassword.message}</p>}
             </div>
-            <div>
+
+            <div className='form-checkbox'>
                 <label>
                 <input type="checkbox"
                 {...register('agreement', {
-                    required: true
+                    required: 'Необходимо согласиться на обработку персональных данных',
                 })}/>
-                Я согласен с условиями 
+                I agree to the processing of my personal information
                 </label>
+                {errors.agreement && <p className='form-error'>{errors.agreement.message}</p>}
             </div>
-            {serverError && <p>{serverError}</p>}
-            <div>
-                <button type='submit'>Sign Up</button>
-            </div>
+            {serverError && <p className='form-error'>{serverError}</p>}
+                <button type='submit' className='form-button'>Sign Up</button>
         </form>
+        </div>
     )
 }
 

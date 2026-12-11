@@ -10,6 +10,8 @@ const SignUp = lazy(() => import('./components/SignUp'))
 const Layout = lazy(() => import('./components/Layout'))
 
 import { UserContext } from "./components/UserContext";
+import ProtectRoute from "./components/ProtectRoute";
+import GuestRoute from "./components/GuestRoute";
 
 const router = createBrowserRouter([
   {
@@ -29,6 +31,22 @@ const router = createBrowserRouter([
     element: <ArticlePage />,
   },
   {
+    element: <GuestRoute />,
+    children: [
+      {
+    path: '/sign-in',
+    element: <SignIn />
+  },
+  {
+    path: '/sign-up',
+    element: <SignUp />
+  },
+    ]
+  },
+  {
+    element: <ProtectRoute />,
+    children: [
+      {
     path: '/profile',
     element: <Profile />
   },
@@ -36,13 +54,7 @@ const router = createBrowserRouter([
     path: '/settings',
     element: <Settings />
   },
-  {
-    path: '/sign-in',
-    element: <SignIn />
-  },
-  {
-    path: '/sign-up',
-    element: <SignUp />
+    ]
   }
     ]
   }

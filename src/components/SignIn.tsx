@@ -1,7 +1,8 @@
 import { useForm } from "react-hook-form"
-import { useNavigate } from "react-router"
+import { NavLink, useNavigate } from "react-router"
 import { UserContext } from "./UserContext"
 import { useContext } from "react"
+import '../styles/Forms.css'
 
 interface SignInData {
     email: string
@@ -40,39 +41,52 @@ function SignIn() {
                 localStorage.setItem('token', data.user.token)
                 login.setIsAuth(true) 
                 login.setUsername(data.user.username)
+                login.setImage(data.user.image)
                 navigate('/')
             }
         })
     }
 
     return (
-        <form onSubmit={handleSubmit(submitForm)}>
-            <div>
-                <label>
-                    Email:
-                    <input type="email" 
-                    {...register('email', {
-                    required: true,
-                    pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ 
-                })}/>
-                    
-                </label>
+        <div className="form-container">
+
+            <div className="form-header">
+                <h1>Sign In</h1>
+                <NavLink to='/sign-up'>Need an account?</NavLink>
             </div>
 
-            <div>
+                <form onSubmit={handleSubmit(submitForm)} className="form-content">
+            <div className="form-field">
                 <label>
-                    Password:
-                    <input type="password" 
-                    {...register('password', {
-                    required: 'Введите пароль'
-                })}/>
+                    <input type="email" placeholder="Email"
+                    {...register('email', {
+                    required: true,
+                    pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: 'Некорректный email'
+                    } 
+                })} className="form-input"/>
                 </label>
+                {errors.email && <p className="form-error">{errors.email.message}</p>}
             </div>
-            {errors.root && <p>{errors.root.message}</p>}
-            <div>
-                <button>Sign In</button>
+
+            <div className="form-field">
+                <label>
+                    <input type="password" placeholder="Password"
+                    {...register('password', {
+                    required: 'Введите пароль',
+                })}
+                 className="form-input"/>
+                </label>
+                {errors.password && <p className="form-error">{errors.password.message}</p>}
             </div>
-        </form>
+
+            {errors.root && <p className="form-error">{errors.root.message}</p>}
+
+                <button type="submit" className="form-button">Sign In</button>
+
+                </form>
+        </div>
     )
 }
 

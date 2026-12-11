@@ -1,0 +1,43 @@
+.header-container {
+  border-bottom: 1px solid #e5e5e5;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  margin: 40px 0;
+  max-width: 80%;
+}
+
+.nav-name {
+  color: #61bb61;
+  font-size: 24px;
+  font-weight: 700;
+  margin: auto;
+}
+
+.log-in {
+  display: flex;
+  gap: 25px;
+}
+
+.log-in a {
+  color: black;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.log-in a.active {
+  color: #61bb61;
+  text-decoration: none;
+  background-color: transparent;
+  font-weight: 600;
+}
+
+.header-image {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}

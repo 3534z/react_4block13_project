@@ -1,0 +1,25 @@
+.profile-container {
+    max-width: 100%;
+    background-color: #333333;
+    padding-bottom: 20px;
+}
+
+.profile-container > a {
+    text-decoration: none;
+    color: #61bb61;
+}
+
+.profile-image {
+    width: 132px;
+    height: 132px;
+    margin: 50px 0 20px 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-username {
+    color: white;
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
