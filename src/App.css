@@ -161,4 +161,20 @@
   font-weight: 600;
   font-size: 13px;
   color: #aaaaaa;
+  cursor: pointer;
+}
+
+.selected-tag {
+  background-color: #61bb61;
+  color: #fff;
+  border-color: #61bb61;
+}
+
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  max-height: 200px;
+  overflow-y: scroll;
+  border: 1px solid #aaaaaa;
+  border-radius: 10px;
 }

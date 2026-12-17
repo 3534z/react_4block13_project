@@ -8,6 +8,8 @@ const Settings = lazy(() => import('./components/Settings'))
 const SignIn = lazy(() => import('./components/SignIn'))
 const SignUp = lazy(() => import('./components/SignUp'))
 const Layout = lazy(() => import('./components/Layout'))
+const NewArticle = lazy(() => import('./pages/NewArticle'))
+const EditArticle = lazy(() => import('./pages/EditArticle'))
 
 import { UserContext } from "./components/UserContext";
 import ProtectRoute from "./components/ProtectRoute";
@@ -54,6 +56,14 @@ const router = createBrowserRouter([
     path: '/settings',
     element: <Settings />
   },
+  {
+    path: '/new-article',
+    element: <NewArticle />
+  },
+  {
+    path: '/articles/:slug/edit',
+    element: <EditArticle />
+  }
     ]
   }
     ]

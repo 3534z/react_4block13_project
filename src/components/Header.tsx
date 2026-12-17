@@ -12,6 +12,7 @@ function Header() {
       <p className="nav-name">Realworld Blog</p>
       <div className="log-in">
         <NavLink to='/'>Home</NavLink>
+        {login.isAuth && <NavLink to='/new-article'>New Post</NavLink>}
         {login.isAuth && login.image && <img src={login.image} className="header-image" /> }
         {login.isAuth ? <NavLink to='/profile'>{login.username}</NavLink>: 
             <>

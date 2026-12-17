@@ -29,12 +29,13 @@ function ArticlesPage() {
     fetch(
       `https://realworld.habsida.net/api/articles?limit=${limit}&offset=${offset}`,
     )
-      .then((response) => response.json())
+      .then((response) => {
+        return response.json()
+      })
       .then((data) => {
         setArticles(data.articles);
         setCount(data.articlesCount);
         setLoading(false);
-        console.log(data);
       })
       .catch((error) => {
         setLoading(false);
