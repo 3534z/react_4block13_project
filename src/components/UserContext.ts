@@ -1,14 +1,23 @@
 import { createContext } from "react"
 
- export const UserContext = createContext({
+interface UserContextType {
+    username: string;
+    isAuth: boolean;
+    image: string | null;
+    setIsAuth: (value: boolean) => void;
+    setUsername: (value: string) => void;
+    setImage: (value: string | null) => void;
+}
+
+ export const UserContext = createContext<UserContextType>({
         username: 'Guest',
         isAuth: false,
         image: null as string | null,
-        setIsAuth: function(_value: boolean):void {
+        setIsAuth: function() {
         },
-        setUsername: function(_value: string) {
+        setUsername: function() {
         },
-        setImage: function(_value: null | string) {
+        setImage: function() {
 
         }
       })

@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import "../App.css";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 interface Article {
   slug: string;
   title: string;
   description: string;
   favoritesCount: number;
+  favorited: boolean
   author: {
     username: string;
   };
@@ -21,14 +22,22 @@ function ArticlesPage() {
   const [page, setPage] = useState(1);
   const [count, setCount] = useState<number>(0);
 
+  const navigate = useNavigate()
+
   const limit = 20;
   const offset = (page - 1) * limit;
   const totalPages = Math.ceil(count / limit);
 
   useEffect(() => {
-    fetch(
-      `https://realworld.habsida.net/api/articles?limit=${limit}&offset=${offset}`,
-    )
+
+    const token = localStorage.getItem('token')
+
+    fetch(`https://realworld.habsida.net/api/articles?limit=${limit}&offset=${offset}`, {
+        method: 'GET',
+        headers: token ? {
+            'Authorization': `Token ${token}`
+        } : {}
+    })
       .then((response) => {
         return response.json()
       })
@@ -55,6 +64,37 @@ function ArticlesPage() {
 
   for (let n = page; n <= Math.min(page + 6, totalPages); n++) {
     pages.push(n);
+  }
+
+  function toggleFavorite(slug: string, favorited: boolean) {
+    const token = localStorage.getItem('token')
+
+    if (token) {
+        fetch(`https://realworld.habsida.net/api/articles/${slug}/favorite`,{
+            method: favorited ? 'DELETE' : 'POST',
+            headers: {
+                'Authorization': `Token ${token}`
+            }
+        })
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error()
+            }
+            return response.json()
+        })
+        .then((data) => {
+            const updatedArticles = articles.map((article) => {
+                return article.slug === slug ? data.article : article
+             })
+
+             setArticles(updatedArticles)
+         })
+        .catch((error) => {
+            console.log(error)
+        })
+    } else {
+        navigate('/sign-in')
+    }
   }
 
   return (
@@ -92,9 +132,9 @@ function ArticlesPage() {
                   </p>
                 </div>
               </div>
-              <div className="count_info">
+              <div className={article.favorited ? "liked count_info" : "count_info"} onClick={() => toggleFavorite(article.slug, article.favorited)}>
                 <img src={`${import.meta.env.BASE_URL}img/Like.svg`} />
-                <p className="count">{article.favoritesCount}</p>
+                <p className={article.favorited ? 'count liked-count' : 'count'}>{article.favoritesCount}</p>
               </div>
             </div>
             <Link className="title" to={`/articles/${article.slug}`}>

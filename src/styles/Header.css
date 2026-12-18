@@ -8,6 +8,7 @@
   justify-content: space-between;
   margin: 40px 0;
   max-width: 80%;
+  align-items: center;
 }
 
 .nav-name {
@@ -20,19 +21,21 @@
 .log-in {
   display: flex;
   gap: 25px;
+  align-items: center;
 }
 
 .log-in a {
   color: black;
   text-decoration: none;
   font-weight: 600;
+  align-items: center;
 }
 
 .log-in a.active {
   color: #61bb61;
   text-decoration: none;
   background-color: transparent;
-  font-weight: 600;
+  align-items: center;
 }
 
 .header-image {

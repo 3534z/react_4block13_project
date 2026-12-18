@@ -9,6 +9,7 @@ interface Article {
   title: string;
   description: string;
   favoritesCount: number;
+  favorited: boolean,
   author: {
     username: string;
   };
@@ -37,7 +38,15 @@ function ArticlePage() {
   const navigate = useNavigate()
 
   useEffect(() => {
-    fetch(`https://realworld.habsida.net/api/articles/${slug}`)
+
+    const token = localStorage.getItem('token')
+
+    fetch(`https://realworld.habsida.net/api/articles/${slug}`, {
+        method: 'GET',
+        headers: token ? {
+            'Authorization': `Token ${token}`
+        } : {}
+    })
       .then((response) => {
         if (!response.ok) {
           throw new Error();
@@ -94,6 +103,33 @@ function ArticlePage() {
     }
   }
 
+  function toggleFavorite() {
+    const token = localStorage.getItem('token')
+
+    if (token && article) {
+        fetch(`https://realworld.habsida.net/api/articles/${slug}/favorite`, {
+        method: article.favorited ? 'DELETE' : 'POST',
+        headers: {
+            'Authorization': `Token ${token}`
+        }
+    })
+    .then((response) => {
+        if (!response.ok) {
+            throw new Error()
+        }
+        return response.json()
+    })
+    .then((data) => {
+        setArticle(data.article)
+    })
+    .catch((error) => {
+        console.log(error)
+    })
+    } else if (!token) {
+        navigate('/sign-in')
+    }
+  }
+
   return (
     <div>
       <div className="article-banner">
@@ -122,7 +158,7 @@ function ArticlePage() {
                         className="cancel">Cancel</button>
                     <button onClick={() => deleteArticle()}
                         className="delete">Delete</button>
-                </div>
+                </div> 
              </div>
            </div>
           )}
@@ -157,12 +193,15 @@ function ArticlePage() {
           </div>
           </div>
           
-        {isAuthor && (
+        {isAuthor ? 
                 <div className="button-container-bottom">
                     <NavLink to={`/articles/${slug}/edit`} className='edit'>Edit</NavLink>
                     <button onClick={() => setIsModalOpen(true)} className="delete-bottom">Delete</button>
+                </div> :
+                <div>
+                    <button onClick={() => toggleFavorite()} className="favorite-article">{article.favorited ? 'Unfavorite article' : 'Favorite article'}</button>
                 </div>
-            )}
+            }
         </div>
 
       </div>

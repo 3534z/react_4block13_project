@@ -27,7 +27,7 @@
   font-weight: 600;
 }
 
-.active {
+.page-button.active {
   color: white;
   background-color: #61bb61;
   margin-bottom: 30px;
@@ -72,10 +72,25 @@
   border: 1px solid #61bb61;
   padding: 0 20px;
   border-radius: 10px;
+  cursor: pointer;
+}
+
+.liked {
+  background-color: #61bb61;
+  color: #fff;
+  cursor: pointer;
 }
 
 .count {
   color: #61bb61;
+}
+
+.liked-count {
+  color: #fff;
+}
+
+.liked > img {
+  filter: brightness(0) invert(1);
 }
 
 .tag {

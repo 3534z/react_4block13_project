@@ -49,7 +49,7 @@ function Settings() {
                 })
             })
         }
-    },[reset])
+    }, [reset, setError])
 
     function submitForm(data: Data) {
         const token = localStorage.getItem('token')

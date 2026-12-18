@@ -69,7 +69,7 @@ const router = createBrowserRouter([
     ]
   }
 ], {
-  basename: "/react_4block13_project/"
+  basename: import.meta.env.BASE_URL
   });
 
 function App() {

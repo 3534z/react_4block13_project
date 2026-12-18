@@ -145,3 +145,14 @@
     text-decoration: none;
     color: red;
 }
+
+.favorite-article {
+    width: 150px;
+    height: 40px;
+    background-color: #61bb61;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    margin-left: 20px;
+}

@@ -1,5 +1,5 @@
 import { useContext, useState } from 'react'
-import {useForm} from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import { NavLink, useNavigate } from 'react-router'
 import { UserContext } from './UserContext'
 import '../styles/Forms.css'
@@ -14,7 +14,7 @@ interface Data {
 
 function SignUp() {
     const {register, handleSubmit,
-        formState: {errors}, setError, watch
+        formState: {errors}, setError, getValues
     } = useForm<Data>()
     const [serverError, setServerError] = useState('')
 
@@ -133,7 +133,7 @@ function SignUp() {
                 {...register('repeatPassword', {
                     required: 'Повторите пароль',
                     validate: (value) => {
-                        if (value === watch('password')) {
+                        if (value === getValues('password')) {
                             return true
                         } else {
                             return 'Пароли не совпадают'
