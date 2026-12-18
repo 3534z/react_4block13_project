@@ -1,73 +1,96 @@
-# React + TypeScript + Vite
+# RealWorld Blog
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A blogging application built with React and TypeScript as part of an educational project. The application allows users to browse, create, edit, delete, and favorite articles, as well as manage their personal profiles.
 
-Currently, two official plugins are available:
+## Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[View the live application on Vercel](https://react-4block13-project1.vercel.app/)
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- TypeScript
+- Vite
+- React Router
+- React Hook Form
+- Context API
+- REST API
+- CSS
+- ESLint
+- Git & GitHub
+- Vercel
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Browse articles with pagination.
+- View individual articles.
+- Markdown rendering.
+- User registration and authentication.
+- Persistent authentication using localStorage.
+- User profile page.
+- Edit account settings.
+- Logout functionality.
+- Protected routes.
+- Create, edit, and delete articles.
+- Add article tags.
+- Favorite and unfavorite articles.
+- Persistent favorite status.
+- Form validation.
+- API error handling.
+- Loading states.
 
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
+## Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Prerequisites
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+Make sure you have Node.js and npm installed on your machine.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Installation
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+1. Clone the repository:
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+   `git clone https://github.com/3534z/react_4block13_project.git`
+
+2. Navigate to the project directory:
+
+   `cd react_4block13_project`
+
+3. Install dependencies:
+
+   `npm install`
+
+4. Start the development server:
+
+   `npm run dev`
+
+5. Open the URL displayed in the terminal.
+
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint to check code quality |
+
+## API
+
+The application uses the RealWorld REST API.
+
+- [API Base URL](https://realworld.habsida.net/api)
+- [API Documentation](https://realworld-docs.netlify.app/specifications/backend/endpoints/)
+
+## Deployment
+
+The application is deployed on Vercel and configured to support client-side routing and direct navigation to nested routes.
+
+The project also supports deployment to GitHub Pages.
+
+## Known Limitations
+
+The API may not persist changes to article tags when updating an existing article.
+
+## Project Status
+
+Completed — all four stages of the RealWorld Blog educational project have been implemented.
